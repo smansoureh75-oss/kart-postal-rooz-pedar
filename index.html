@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b67">
+<title>یک دنیا عشق برای بابا | کلاس اول یک</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--navy:#173b67;--blue:#285d8e;--gold:#e5bd75;--rose:#e98c9d;--cream:#fff8ee}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px 14px 28px;background:linear-gradient(145deg,#eaf4ff,#fff6ed);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--navy);overflow-x:hidden}
+.wrap{max-width:720px;margin:auto;position:relative;z-index:1}
+header{text-align:center;padding:12px 8px 18px}
+.logo{font-size:38px;letter-spacing:7px}
+h1{font-size:clamp(27px,6vw,40px);margin:7px 0;color:var(--navy)}
+.subtitle{color:#60748b;margin:4px 0;font-size:15px}
+.school{font-size:13px;color:#8b6a48;margin-top:12px}
+.panel{background:#ffffffed;border:1px solid #dce8f3;border-radius:24px;padding:22px;box-shadow:0 15px 40px #173b6712}
+label{display:block;font-weight:700;margin:13px 0 7px}
+input{width:100%;padding:14px 15px;border:1px solid #cbd9e7;border-radius:14px;font:inherit;font-size:16px;background:#fff}
+input:focus{outline:3px solid #dcecff;border-color:#6596c2}
+button{border:0;border-radius:14px;padding:13px 16px;font:700 15px Vazirmatn,Tahoma;cursor:pointer;transition:transform .15s,filter .15s}
+button:active{transform:scale(.98)}
+.primary{width:100%;background:var(--navy);color:#fff;margin-top:18px}
+.secondary{background:#edf4fb;color:var(--navy)}
+.rose{background:#fbe9ed;color:#9e4054}
+.gold{background:#fff2d8;color:#805b20}
+.designs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.design{background:#f1f5f9;color:#284766;border:2px solid transparent;padding:12px 5px;font-size:13px}
+.design.selected{border-color:#d6a64c;background:#fff7e6}
+#maker{display:block}
+#fatherView{display:none}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.actions button{width:100%}
+#card{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 12px 30px #173b6720;margin-top:18px}
+.hint{text-align:center;color:#718197;font-size:12px;line-height:1.9;margin:13px 0 0}
+.letter{background:linear-gradient(160deg,#fffdf8,#fff4e8);border:2px solid #ead4ac;border-radius:22px;padding:25px 22px;margin-top:18px;box-shadow:0 12px 30px #173b6712}
+.letter .stamp{text-align:center;font-size:34px}
+.letter h2{text-align:center;color:#a66b35;font-size:26px;margin:6px 0 18px}
+.letter p{line-height:2.2;font-size:16px;color:#4e5360;margin:10px 0}
+.sign{text-align:left;font-weight:700;color:#9a6a39;margin-top:18px}
+.music{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:#65788d;font-size:13px}
+footer{text-align:center;color:#7a8a9b;font-size:12px;margin:18px 0 0}
+#heartRain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.heart{position:absolute;top:-35px;color:#e76d83;opacity:.86;animation:fall linear forwards;text-shadow:0 2px 6px #9b314522}
+@keyframes fall{0%{transform:translateY(-5vh) rotate(-12deg);opacity:0}12%{opacity:.9}100%{transform:translate(var(--drift),110vh) rotate(30deg);opacity:0}}
+@media(max-width:480px){.designs{grid-template-columns:1fr}.actions{grid-template-columns:1fr}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<div id="heartRain" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <div class="logo">💙 ✨ 💌</div>
+  <h1>بابای قهرمان من</h1>
+  <p class="subtitle">یک نامه، یک آهنگ، یک دنیا عشق برای بابا!</p>
+  <div class="school">کلاس اول یک · خانم صادقیان</div>
+</header>
+
+<section class="panel" id="maker">
+  <div style="text-align:center;font-weight:700">پسر گلم، هدیه‌ی مخصوص بابایت را بساز 🌷</div>
+  <label for="child">اسم خودت</label>
+  <input id="child" maxlength="28" autocomplete="given-name" placeholder="مثلاً: آرش">
+  <label for="father">اسم بابای عزیزت</label>
+  <input id="father" maxlength="28" placeholder="مثلاً: آقای محمدی">
+  <label>طرح کارتت را انتخاب کن</label>
+  <div class="designs">
+    <button type="button" class="design selected" data-design="1">💙 آبی و طلایی</button>
+    <button type="button" class="design" data-design="2">🌈 شاد و رنگی</button>
+    <button type="button" class="design" data-design="3">🌿 سبز و آرام</button>
+  </div>
+  <button class="primary" id="make">✨ ساخت کارت من</button>
+  <p class="hint">بعد از ساخت کارت، می‌توانی لینک هدیه را برای بابا بفرستی تا نامه‌ات را باز کند. ❤️</p>
+  <div id="preview" style="display:none">
+    <canvas id="card" width="1200" height="840"></canvas>
+    <div class="actions">
+      <button class="rose" id="send">🎵 ارسال کارت با آهنگ</button>
+      <button class="gold" id="imageSave">🖼️ ساخت عکس کارت</button>
+    </div>
+    <p class="hint">با ارسال لینک، بابا صفحه‌ی مخصوص خودش را می‌بیند و می‌تواند نامه‌ات را باز کند.</p>
+  </div>
+</section>
+
+<section class="panel" id="fatherView">
+  <div style="text-align:center;font-size:14px;color:#8b6a48">یک هدیه‌ی ویژه از طرف پسرتان 💙</div>
+  <canvas id="fatherCard" width="1200" height="840" style="width:100%;height:auto;border-radius:18px;margin-top:12px"></canvas>
+  <button class="primary" id="openLetter">💌 نامه پسرت را باز کن</button>
+  <div id="letter" style="display:none">
+    <article class="letter">
+      <div class="stamp">💌 🌷</div>
+      <h2>بابای مهربانم، روزت مبارک!</h2>
+      <p id="dearLine"></p>
+      <p>شاید هنوز نتوانم همه‌ی حرف‌های قشنگ دلم را بگویم، اما می‌خواهم بدانی که خیلی دوستت دارم. ممنونم که همیشه کنارمی، دستم را می‌گیری و با مهربانی از من مراقبت می‌کنی.</p>
+      <p>تو قهرمان زندگی منی و من به داشتن تو افتخار می‌کنم. امیدوارم همیشه سالم، شاد و خندان باشی. ❤️</p>
+      <p class="sign" id="signLine"></p>
+    </article>
+    <button class="primary" id="musicToggle">🎵 پخش آهنگ بی‌کلام</button>
+    <div class="music">🎶 یک ملودی آرام و اختصاصی برای این هدیه</div>
+  </div>
+</section>
+<footer>با مهر، خانم صادقیان · کلاس اول یک</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let design=1, childName='', fatherName='', audioCtx=null, musicTimer=null, musicOn=false, noteNo=0;
+const palettes={
+  1:{a:'#102f58',b:'#1d5685',c:'#d6a34d',accent:'#ffe7a8',soft:'#fff4d8',shirt:'#78b9dc'},
+  2:{a:'#e88e83',b:'#f0bd69',c:'#83c7bd',accent:'#fff6d8',soft:'#fff0df',shirt:'#80b9df'},
+  3:{a:'#174e49',b:'#4c8b72',c:'#cdb779',accent:'#f5e8bd',soft:'#f6f0dc',shirt:'#a9c8a4'}
+};
+document.querySelectorAll('.design').forEach(b=>b.addEventListener('click',()=>{
+  design=Number(b.dataset.design);
+  document.querySelectorAll('.design').forEach(x=>x.classList.toggle('selected',x===b));
+  rainHearts(22);
+}));
+function rainHearts(n=18){
+  const layer=$('heartRain');
+  for(let i=0;i<n;i++){
+    const e=document.createElement('span');e.className='heart';e.textContent=['♥','❤','♡'][Math.floor(Math.random()*3)];
+    e.style.left=Math.random()*100+'%';e.style.fontSize=(15+Math.random()*23)+'px';
+    e.style.animationDuration=(4+Math.random()*4)+'s';e.style.animationDelay=Math.random()*1.3+'s';
+    e.style.setProperty('--drift',(Math.random()*120-60)+'px');layer.appendChild(e);
+    e.addEventListener('animationend',()=>e.remove());
+  }
+}
+function drawCard(canvas, child, father, paletteNo){
+ const x=canvas.getContext('2d'),w=canvas.width,h=canvas.height,p=palettes[paletteNo];
+ const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,p.a);g.addColorStop(.58,p.b);g.addColorStop(1,p.c);
+ x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.strokeStyle=p.accent;x.lineWidth=10;x.beginPath();x.roundRect(35,35,w-70,h-70,38);x.stroke();
+ x.strokeStyle='#ffffff88';x.lineWidth=3;x.beginPath();x.roundRect(58,58,w-116,h-116,28);x.stroke();
+ for(let i=0;i<34;i++){let px=(i*173+71)%w,py=(i*97+53)%h;x.fillStyle=i%3?'#ffffffaa':p.accent;x.font=(18+(i%3)*10)+'px sans-serif';x.fillText(i%2?'✦':'♥',px,py)}
+ x.textAlign='center';x.direction='rtl';
+ x.fillStyle=p.accent;x.font='800 72px Vazirmatn,Tahoma';x.fillText('روز پدر مبارک',w/2,190);
+ x.fillStyle='#fff';x.font='600 43px Vazirmatn,Tahoma';x.fillText('برای بهترین بابای دنیا',w/2,260);
+ // Father and child illustration
+ x.fillStyle=p.soft;x.beginPath();x.arc(510,390,78,0,Math.PI*2);x.fill();x.beginPath();x.arc(690,405,62,0,Math.PI*2);x.fill();
+ x.fillStyle=p.c;x.beginPath();x.ellipse(510,555,105,125,0,0,Math.PI*2);x.fill();
+ x.fillStyle=p.shirt;x.beginPath();x.ellipse(690,555,90,110,0,0,Math.PI*2);x.fill();
+ x.fillStyle='#17375e';x.beginPath();x.arc(482,382,7,0,Math.PI*2);x.arc(538,382,7,0,Math.PI*2);x.arc(672,400,6,0,Math.PI*2);x.arc(708,400,6,0,Math.PI*2);x.fill();
+ x.strokeStyle='#17375e';x.lineWidth=5;x.beginPath();x.arc(510,405,25,.15,Math.PI-.15);x.stroke();x.beginPath();x.arc(690,420,18,.15,Math.PI-.15);x.stroke();
+ x.fillStyle=p.accent;x.font='700 43px Vazirmatn,Tahoma';x.fillText('بابای عزیزم '+father,w/2,690);
+ x.fillStyle='#fff';x.font='600 39px Vazirmatn,Tahoma';x.fillText('با عشق از طرف '+child,w/2,755);
+ x.fillStyle=p.accent;x.font='32px Vazirmatn,Tahoma';x.fillText('قهرمان همیشگی من ❤️',w/2,800);
+}
+function getShareUrl(){
+ const u=new URL(location.href);u.search='';u.hash='';
+ u.searchParams.set('child',childName);u.searchParams.set('father',fatherName);u.searchParams.set('design',String(design));u.searchParams.set('gift','1');
+ return u.toString();
+}
+$('make').addEventListener('click',()=>{
+ childName=$('child').value.trim();fatherName=$('father').value.trim();
+ if(!childName||!fatherName){alert('لطفاً اسم خودت و اسم بابا را بنویس.');return}
+ drawCard($('card'),childName,fatherName,design);$('preview').style.display='block';rainHearts(28);
+});
+$('imageSave').addEventListener('click',()=>{
+ const a=document.createElement('a');a.download='هدیه-روز-پدر.png';a.href=$('card').toDataURL('image/png');a.click();
+});
+$('send').addEventListener('click',async()=>{
+ const url=getShareUrl(),text='بابای عزیزم! این هدیه‌ی من برای توست. روزت مبارک ❤️';
+ try{
+  if(navigator.share){await navigator.share({title:'هدیه روز پدر',text,url})}
+  else if(navigator.clipboard){await navigator.clipboard.writeText(url);alert('لینک اختصاصی کارت کپی شد. آن را برای بابا بفرست.')}
+  else{prompt('این لینک را کپی کن و برای بابا بفرست:',url)}
+ }catch(e){}
+});
+const params=new URLSearchParams(location.search);
+if(params.get('gift')==='1' && params.get('child') && params.get('father')){
+ childName=params.get('child').slice(0,28);fatherName=params.get('father').slice(0,28);
+ design=Math.min(3,Math.max(1,Number(params.get('design'))||1));
+ $('maker').style.display='none';$('fatherView').style.display='block';
+ drawCard($('fatherCard'),childName,fatherName,design);
+ $('dearLine').textContent='بابای عزیزم '+fatherName+'،';
+ $('signLine').textContent='با تمام عشق دنیا، '+childName+' عزیزت ❤️';
+ rainHearts(32);
+}
+$('openLetter').addEventListener('click',()=>{
+ $('letter').style.display='block';$('openLetter').style.display='none';rainHearts(35);
+});
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,659.25,880,783.99,659.25,587.33,523.25,392];
+function note(freq,start,dur,vol,type='sine'){
+ const o=audioCtx.createOscillator(),v=audioCtx.createGain();o.type=type;o.frequency.value=freq;
+ v.gain.setValueAtTime(.0001,start);v.gain.exponentialRampToValueAtTime(vol,start+.04);v.gain.exponentialRampToValueAtTime(.0001,start+dur);
+ o.connect(v);v.connect(audioCtx.destination);o.start(start);o.stop(start+dur+.05);
+}
+function musicStep(){if(!musicOn)return;const t=audioCtx.currentTime,f=melody[noteNo%melody.length];note(f,t,1.15,.045);note(f/2,t,1.35,.018,'triangle');if(noteNo%4===0)note(261.63,t,1.5,.012);noteNo++}
+$('musicToggle').addEventListener('click',async()=>{
+ if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')await audioCtx.resume();
+ musicOn=!musicOn;
+ if(musicOn){$('musicToggle').textContent='⏸ توقف موسیقی';musicStep();musicTimer=setInterval(musicStep,900)}
+ else{clearInterval(musicTimer);$('musicToggle').textContent='🎵 پخش آهنگ بی‌کلام'}
+});
+</script>
+</body>
+</html>
